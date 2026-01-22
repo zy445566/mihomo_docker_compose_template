@@ -1,0 +1,20 @@
+services:
+  metacubexd:
+    container_name: metacubexd
+    image: ghcr.io/metacubex/metacubexd
+    restart: always
+    ports:
+      - '1234:80'
+    environment:
+      - DEFAULT_BACKEND_URL=http://mihomo:9090
+
+  # Optional: mihomo instance
+  mihomo:
+    container_name: mihomo
+    image: docker.io/metacubex/mihomo:Alpha
+    restart: always
+    ports:
+      - '9090:9090'   # external-controller
+      - '10801:10801'   # mixed-port
+    volumes:
+      - ./config.yaml:/root/.config/mihomo/config.yaml
